@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متجر الأشياء اللطيفة</title>
+<style>
+:root{font-family:Tahoma,Arial,sans-serif;color:#24212b;background:#f7f5fb}
+*{box-sizing:border-box}body{margin:0}header{background:#302544;color:white;padding:34px 18px;text-align:center}
+header h1{margin:0 0 8px;font-size:30px}header p{margin:0;color:#e5dff0}
+main{max-width:980px;margin:28px auto;padding:0 16px}
+.notice{background:#fff4d9;border:1px solid #f0d58e;padding:13px 16px;border-radius:12px;line-height:1.8;margin-bottom:22px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card,.order{background:white;border:1px solid #e8e3ef;border-radius:16px;padding:18px;box-shadow:0 5px 18px #24183b0b}
+.emoji{font-size:44px}.card h2{font-size:19px;margin:8px 0}.muted{color:#716b7c;line-height:1.7}.price{font-weight:bold;color:#6742a0;font-size:19px;margin:12px 0}
+label{display:block;margin:12px 0 6px;font-weight:bold}input,select,textarea{width:100%;padding:11px;border:1px solid #d9d2e3;border-radius:9px;font:inherit;background:white}
+button{border:0;background:#6742a0;color:white;padding:12px 17px;border-radius:10px;font:inherit;font-weight:bold;cursor:pointer;width:100%;margin-top:12px}
+button:hover{background:#50317f}.order{margin-top:24px}.order h2{margin-top:0}.small{font-size:13px;color:#716b7c;line-height:1.7}
+footer{text-align:center;padding:30px;color:#777}
+</style>
+</head>
+<body>
+<header><h1>متجر الأشياء اللطيفة</h1><p>اختر شيئًا يعجبك وأرسل طلبك بسهولة</p></header>
+<main>
+<div class="notice"><strong>تنبيه مهم:</strong> هذا نموذج تجريبي يحفظ الطلبات كـ GitHub Issues في مستودع عام. قد تكون تفاصيل الطلب مرئية للجميع، لذلك لا تكتب اسمك أو رقم هاتفك أو عنوانك أو أي معلومات خاصة. يلزم تسجيل الدخول إلى GitHub لإرسال الطلب.</div>
+<section class="products" aria-label="المنتجات">
+<article class="card"><div class="emoji">📓</div><h2>دفتر ملاحظات</h2><p class="muted">دفتر أنيق للأفكار والملاحظات اليومية.</p><div class="price">15 ر.س</div></article>
+<article class="card"><div class="emoji">☕</div><h2>كوب ملون</h2><p class="muted">كوب بسيط وعملي للاستخدام اليومي.</p><div class="price">20 ر.س</div></article>
+<article class="card"><div class="emoji">✨</div><h2>مجموعة ملصقات</h2><p class="muted">ملصقات لطيفة لتزيين الدفاتر والأغراض.</p><div class="price">8 ر.س</div></article>
+</section>
+<section class="order">
+<h2>إرسال طلب</h2>
+<form id="orderForm">
+<label for="product">المنتج</label>
+<select id="product" required><option value="دفتر ملاحظات — 15 ر.س">دفتر ملاحظات — 15 ر.س</option><option value="كوب ملون — 20 ر.س">كوب ملون — 20 ر.س</option><option value="مجموعة ملصقات — 8 ر.س">مجموعة ملصقات — 8 ر.س</option></select>
+<label for="qty">الكمية</label><input id="qty" type="number" min="1" max="20" value="1" required>
+<label for="note">ملاحظة للطلب (اختياري، دون بيانات شخصية)</label><textarea id="note" rows="3" maxlength="300" placeholder="مثال: أفضّل اللون الأزرق"></textarea>
+<p class="small">عند الضغط على إرسال، ستنتقل إلى GitHub لمراجعة الطلب ثم الضغط على Submit new issue. سيُسجّل الطلب هناك.</p>
+<button type="submit">متابعة وإرسال الطلب عبر GitHub</button>
+</form>
+</section>
+</main>
+<footer>متجر تجريبي بسيط — الطلبات محفوظة في GitHub Issues</footer>
+<script>
+document.getElementById('orderForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const product=document.getElementById('product').value;
+ const qty=document.getElementById('qty').value;
+ const note=document.getElementById('note').value.trim();
+ const title='طلب جديد: '+product+' × '+qty;
+ const body=['## طلب جديد','- المنتج: '+product,'- الكمية: '+qty,'- ملاحظة: '+(note||'لا توجد'),'','تم إرسال هذا الطلب من صفحة المتجر التجريبية.','لا توجد بيانات شخصية في هذا الطلب.'].join('\n');
+ const url='https://github.com/0-0-0c/dhad-store/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
+ window.location.href=url;
+});
+</script>
+</body>
+</html>
